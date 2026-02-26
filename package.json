@@ -1,0 +1,12 @@
+{
+  "name": "cutiku-supabase-migration",
+  "version": "1.0.0",
+  "description": "Migrate Cutiku database to Supabase",
+  "main": "migrate.js",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0",
+    "mysql2": "^3.6.0",
+    "pg": "^8.11.0",
+    "pg-connection-string": "^2.11.0"
+  }
+}

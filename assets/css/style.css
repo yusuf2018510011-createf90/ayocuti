@@ -1,0 +1,9 @@
+.sidebar-active {
+    background: linear-gradient(90deg, rgba(89, 92, 243, 0.2) 0%, rgba(89, 92, 243, 0) 100%);
+    border-left: 3px solid #595cf3;
+}
+.glass-panel {
+    background: rgba(25, 25, 52, 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}

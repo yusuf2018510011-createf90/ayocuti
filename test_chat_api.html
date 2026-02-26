@@ -1,0 +1,117 @@
+<?php
+/**
+ * Direct API Test for Chat
+ * Test ajax/chat.php directly
+ */
+session_start();
+
+// Set current user
+$_SESSION['user'] = [
+    'id' => 1,
+    'username' => 'admin',
+    'name' => 'Administrator',
+    'role' => 'admin'
+];
+
+header('Content-Type: text/html; charset=utf-8');
+?>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chat API Direct Test</title>
+    <style>
+        body { font-family: monospace; background: #0a0b1e; color: #fff; padding: 20px; }
+        .box { background: rgba(255,255,255,0.05); padding: 20px; border-radius: 12px; margin: 20px 0; }
+        .success { color: #10b981; }
+        .error { color: #ef4444; }
+        .info { color: #595cf3; }
+        pre { background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; overflow-x: auto; }
+        button { background: #595cf3; color: white; padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer; margin: 5px; }
+        button:hover { background: #4a4dcf; }
+    </style>
+</head>
+<body>
+<h1>🔍 Direct Chat API Test</h1>
+
+<div class="box">
+    <h2>Test 1: Direct PHP Call</h2>
+    <button onclick="testDirect()">Test Now</button>
+    <pre id="direct-result"></pre>
+</div>
+
+<div class="box">
+    <h2>Test 2: Browser Fetch</h2>
+    <button onclick="testFetch()">Test Now</button>
+    <pre id="fetch-result"></pre>
+</div>
+
+<div class="box">
+    <h2>Test 3: Database Check</h2>
+    <button onclick="testDB()">Test Now</button>
+    <pre id="db-result"></pre>
+</div>
+
+<script>
+function testDirect() {
+    const resultDiv = document.getElementById('direct-result');
+    resultDiv.innerHTML = 'Loading...';
+    
+    fetch('ajax/chat.php?action=online')
+        .then(res => res.json())
+        .then(data => {
+            resultDiv.innerHTML = JSON.stringify(data, null, 2);
+            if (data.length === 0) {
+                resultDiv.innerHTML += '\n\n❌ No users found!';
+            } else {
+                resultDiv.innerHTML += '\n\n✅ Found ' + data.length + ' users!';
+            }
+        })
+        .catch(err => {
+            resultDiv.innerHTML = 'Error: ' + err;
+        });
+}
+
+function testFetch() {
+    const resultDiv = document.getElementById('fetch-result');
+    resultDiv.innerHTML = 'Loading...';
+    
+    fetch('ajax/chat.php?action=online')
+        .then(res => {
+            console.log('Status:', res.status);
+            return res.json();
+        })
+        .then(data => {
+            console.log('Data:', data);
+            resultDiv.innerHTML = JSON.stringify(data, null, 2);
+            if (data.length === 0) {
+                resultDiv.innerHTML += '\n\n❌ No users found!';
+            } else {
+                resultDiv.innerHTML += '\n\n✅ Found ' + data.length + ' users!';
+            }
+        })
+        .catch(err => {
+            console.error('Fetch error:', err);
+            resultDiv.innerHTML = 'Error: ' + err;
+        });
+}
+
+function testDB() {
+    const resultDiv = document.getElementById('db-result');
+    resultDiv.innerHTML = 'Checking database...';
+    
+    fetch('debug_chat_api.php')
+        .then(res => res.text())
+        .then(html => {
+            resultDiv.innerHTML = html;
+        });
+}
+
+// Auto-test on page load
+window.onload = function() {
+    console.log('Page loaded, running auto-test...');
+    testDirect();
+};
+</script>
+
+</body>
+</html>
